@@ -1081,17 +1081,24 @@
     const isDarkTheme = getTheme() === "dark";
     const def = BRAND_DEFAULTS[plat] || {};
     let color = (item.brandColor || "").trim() || def.color || "#3b82f6";
-    if (isDarkTheme && def.darkColor && (!item.brandColor || item.brandColor.toLowerCase() === def.color.toLowerCase())) {
+    const usesAutoMonoDark = isDarkTheme && def.darkColor && (!item.brandColor || item.brandColor.toLowerCase() === def.color.toLowerCase());
+    if (usesAutoMonoDark) {
       color = def.darkColor;
     }
     const gradient = (item.brandGradient || "").trim() || def.gradient || "";
     const rgb = hexToRgbTuple(color) || hexToRgbTuple(def.color || "#3b82f6") || { r: 59, g: 130, b: 246 };
     const contrast = isColorDark(color) ? "#ffffff" : "#0b0f17";
+    const iconBg = usesAutoMonoDark ? (plat === "github" ? "#161b22" : "#090b10") : (gradient || color);
+    const iconFg = usesAutoMonoDark ? "#ffffff" : contrast;
+    const iconBorder = usesAutoMonoDark ? "rgba(255, 255, 255, 0.34)" : "transparent";
     return {
       color,
       rgbTuple: `${rgb.r}, ${rgb.g}, ${rgb.b}`,
       gradient,
       contrast,
+      iconBg,
+      iconFg,
+      iconBorder,
       solidIcon: Boolean(def.solidIcon),
       pillBg: gradient ? gradient : `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.14)`,
       pillBorder: gradient ? "transparent" : `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.36)`,
@@ -1120,6 +1127,9 @@
       linkCard.style.setProperty("--brand-color", brand.color);
       linkCard.style.setProperty("--brand-rgb", brand.rgbTuple);
       linkCard.style.setProperty("--brand-contrast", brand.contrast);
+      linkCard.style.setProperty("--brand-icon-bg", brand.iconBg);
+      linkCard.style.setProperty("--brand-icon-fg", brand.iconFg);
+      linkCard.style.setProperty("--brand-icon-border", brand.iconBorder);
       if (brand.gradient) linkCard.style.setProperty("--brand-gradient", brand.gradient);
       if (item.hidden) linkCard.style.opacity = "0.52";
 
@@ -1161,7 +1171,7 @@
     left.appendChild(el("p", "card-desc", data.socials?.note || ""));
 
     const actions = el("div", "contact-actions");
-    const email = data.profile?.contactEmail || "ankit@example.com";
+    const email = (data.profile?.contactEmail || "ankit@example.com").trim();
     actions.appendChild(el("span", "email-chip", email));
 
     const copyBtn = el("button", "cta-btn", "Copy Email");
@@ -1179,10 +1189,12 @@
       }, 1500);
     });
 
-    const mailBtn = el("a", "cta-btn is-solid", "Email Directly ↗");
-    mailBtn.href = `mailto:${encodeURIComponent(email)}`;
+    const gmailBtn = el("a", "cta-btn is-solid", "Direct Mail ↗");
+    gmailBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
+    gmailBtn.target = "_blank";
+    gmailBtn.rel = "noopener noreferrer";
 
-    actions.append(copyBtn, mailBtn);
+    actions.append(copyBtn, gmailBtn);
     contactStrip.append(left, actions);
     bindEditTrigger(contactStrip, "socials", null, hooks);
     panel.appendChild(contactStrip);

@@ -1784,9 +1784,9 @@ button {
 }
 
 .social-brand-card.has-solid-brand .social-icon-wrap {
-  color: #ffffff;
-  background: var(--brand-gradient, var(--brand-color, var(--accent)));
-  border-color: transparent;
+  color: var(--brand-icon-fg, var(--brand-contrast, #ffffff));
+  background: var(--brand-icon-bg, var(--brand-gradient, var(--brand-color, var(--accent))));
+  border: 1px solid var(--brand-icon-border, transparent);
 }
 
 .social-handle {
