@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ankit — Junior UE5 Programmer (Blueprints &amp; C++) | Game Tester &amp; Creator</title>
+  <meta name="description" content="I'm an Indie 3D Game Developer and Content Creator focused on building, debugging, and shipping playable PC games in Unreal Engine 5 using Blueprints and C++.
+
+I specialize in gameplay implementation, scene layout, and end-to-end QA testing—taking game builds from initial mechanics and bug fixing to packaged releases on itch.io. Alongside development, I share game devlogs on YouTube under Unfiltered Charly and create gaming content." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ankit — Junior UE5 Programmer (Blueprints &amp; C++) | Game Tester &amp; Creator" />
+  <meta property="og:description" content="I'm an Indie 3D Game Developer and Content Creator focused on building, debugging, and shipping playable PC games in Unreal Engine 5 using Blueprints and C++.
+
+I specialize in gameplay implementation, scene layout, and end-to-end QA testing—taking game builds from initial mechanics and bug fixing to packaged releases on itch.io. Alongside development, I share game devlogs on YouTube under Unfiltered Charly and create gaming content." />
+  <meta property="og:image" content="ANKIT.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ankit — Junior UE5 Programmer (Blueprints &amp; C++) | Game Tester &amp; Creator" />
+  <meta name="twitter:description" content="I'm an Indie 3D Game Developer and Content Creator focused on building, debugging, and shipping playable PC games in Unreal Engine 5 using Blueprints and C++.
+
+I specialize in gameplay implementation, scene layout, and end-to-end QA testing—taking game builds from initial mechanics and bug fixing to packaged releases on itch.io. Alongside development, I share game devlogs on YouTube under Unfiltered Charly and create gaming content." />
+  <meta name="twitter:image" content="ANKIT.png" />
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("ankit_portfolio_theme");
+        const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-primary"></div>
+    <div class="ambient-orb orb-secondary"></div>
+    <div class="ambient-grid"></div>
+  </div>
+  <div id="portfolio-shell" class="portfolio-shell"></div>
+  <script id="portfolio-data" type="application/json">
+{
+  "theme": {
+    "accentColor": "#2563eb",
+    "fontPreset": "studio"
+  },
+  "seo": {
+    "title": "Ankit — Junior UE5 Programmer (Blueprints & C++) | Game Tester & Creator",
+    "description": "I'm an Indie 3D Game Developer and Content Creator focused on building, debugging, and shipping playable PC games in Unreal Engine 5 using Blueprints and C++.\n\nI specialize in gameplay implementation, scene layout, and end-to-end QA testing—taking game builds from initial mechanics and bug fixing to packaged releases on itch.io. Alongside development, I share game devlogs on YouTube under Unfiltered Charly and create gaming content.",
+    "ogImage": "ANKIT.png"
+  },
+  "tabs": {
+    "home": "Home",
+    "about": "About Me",
+    "projects": "Projects",
+    "socials": "Links & Contact"
+  },
+  "profile": {
+    "displayName": "Ankit",
+    "fullName": "Ankit Yadav",
+    "role": "Junior UE5 Programmer (Blueprints & C++) | Game Tester & Creator",
+    "shortIntro": "I'm an Indie 3D Game Developer and Content Creator focused on building, debugging, and shipping playable PC games in Unreal Engine 5 using Blueprints and C++.\n\nI specialize in gameplay implementation, scene layout, and end-to-end QA testing—taking game builds from initial mechanics and bug fixing to packaged releases on itch.io. Alongside development, I share game devlogs on YouTube under Unfiltered Charly and create gaming content.",
+    "avatar": "ANKIT.png",
+    "availability": "Open to Junior UE5 Dev & Game Tester Roles",
+    "contactEmail": "ankityadavbusiness111@gmail.com",
+    "githubUrl": "https://github.com/Charlybhai",
+    "resumeUrl": "https://drive.google.com/file/d/1SR_ihHXmOb8WexNnmliCrymCCsETaMzu/view?usp=sharing",
+    "resumeLabel": "Resume",
+    "knowMoreLabel": "Know More",
+    "homeTags": [
+      {
+        "label": "UE5",
+        "bg": "rgba(37, 99, 235, 0.14)",
+        "text": "#1d4ed8",
+        "border": "rgba(37, 99, 235, 0.14)"
+      },
+      {
+        "label": "C++ Basics",
+        "bg": "rgba(37, 99, 235, 0.14)",
+        "text": "#1d4ed8",
+        "border": "rgba(37, 99, 235, 0.14)"
+      },
+      {
+        "label": "Blueprints",
+        "bg": "rgba(37, 99, 235, 0.14)",
+        "text": "#1d4ed8",
+        "border": "rgba(37, 99, 235, 0.14)"
+      },
+      {
+        "label": "Gameplay & QA",
+        "bg": "rgba(37, 99, 235, 0.14)",
+        "text": "#1d4ed8",
+        "border": "rgba(37, 99, 235, 0.14)"
+      }
+    ],
+    "extraActions": [
+      {
+        "id": "act-github",
+        "label": "GitHub",
+        "actionType": "url",
+        "target": "https://github.com/Charlybhai"
+      }
+    ],
+    "heroActionsAlign": "right",
+    "resumePdfDownloadUrl": "",
+    "avatarFit": {
+      "mode": "cover",
+      "zoom": 100,
+      "posX": 50,
+      "posY": 14
+    }
+  },
+  "experience": {
+    "eyebrow": "EXPERIENCE",
+    "headline": "1+ Year Indie UE5 Game Development",
+    "summary": "Built, tested, and shipped 2 complete 3D PC games on itch.io (Hazard Havoc & RamAvtar), handling Blueprint gameplay scripting, scene assembly, performance checks, and bug fixing.",
+    "badges": [
+      {
+        "label": "Blueprints",
+        "bg": "rgba(37, 99, 235, 0.14)",
+        "text": "#1d4ed8",
+        "border": "rgba(37, 99, 235, 0.14)"
+      },
+      {
+        "label": "2 Shipped Games",
+        "bg": "rgba(37, 99, 235, 0.14)",
+        "text": "#1d4ed8",
+        "border": "rgba(37, 99, 235, 0.14)"
+      },
+      {
+        "label": "QA & Bug Fixing",
+        "bg": "rgba(37, 99, 235, 0.14)",
+        "text": "#1d4ed8",
+        "border": "rgba(37, 99, 235, 0.14)"
+      },
+      {
+        "label": "C++ Basics",
+        "bg": "rgba(37, 99, 235, 0.14)",
+        "text": "#1d4ed8",
+        "border": "rgba(37, 99, 235, 0.14)"
+      }
+    ]
+  },
+  "currentProject": {
+    "showOnHome": true,
+    "showOnProjects": true,
+    "mode": "simple",
+    "enablePopup": false,
+    "eyebrow": "CURRENT FOCUS",
+    "title": "C++ & UE5 Gameplay Framework",
+    "tagline": "Currently studying C++ and the Unreal Engine 5 gameplay framework in depth before starting my next 3D game project.",
+    "statusText": "Active Development — Core Systems",
+    "progress": 65,
+    "engine": "Unreal Engine 5",
+    "language": "C++ / Blueprints",
+    "role": "Solo Developer",
+    "fullDescription": "Currently building an unannounced 3D indie prototype focused on responsive third-person movement, C++ gameplay ability hooks, and dynamic level interactions in Unreal Engine 5.\n\nThis live card tracks my active milestone progress before packaging the playable demo for itch.io.",
+    "upcomingFeatures": [
+      "Fluid C++ player locomotion and stamina-driven dash mechanics",
+      "Enemy AI state machine and modular combat feedback",
+      "Playable vertical-slice level demo with optimization pass"
+    ],
+    "clipMedia": "",
+    "screenshots": [
+      "",
+      "",
+      ""
+    ],
+    "tags": [
+      {
+        "label": "In Progress",
+        "bg": "rgba(79, 70, 229, 0.14)",
+        "border": "rgba(79, 70, 229, 0.42)",
+        "text": "#4338ca",
+        "darkText": "#a5b4fc"
+      },
+      {
+        "label": "Unreal Engine 5",
+        "bg": "rgba(71, 85, 105, 0.14)",
+        "border": "rgba(71, 85, 105, 0.42)",
+        "text": "#334155",
+        "darkText": "#cbd5e1"
+      },
+      {
+        "label": "C++",
+        "bg": "rgba(37, 99, 235, 0.14)",
+        "border": "rgba(37, 99, 235, 0.42)",
+        "text": "#1d4ed8",
+        "darkText": "#93c5fd"
+      },
+      {
+        "label": "Blueprints",
+        "bg": "rgba(2, 132, 199, 0.14)",
+        "border": "rgba(2, 132, 199, 0.42)",
+        "text": "#0369a1",
+        "darkText": "#7dd3fc"
+      }
+    ],
+    "downloadLabel": "Early Build / itch.io",
+    "downloadUrl": "https://unfiltered-charly.itch.io/",
+    "devlogLabel": "Watch Devlog",
+    "devlogUrl": "https://www.youtube.com/@UnfilteredCharly",
+    "repoUrl": "https://github.com/Charlybhai",
+    "showLight": true,
+    "lightColor": "",
+    "includeClipSlide": false,
+    "autoSlide": true,
+    "autoSlideMs": 2500,
+    "qaMetrics": [
+      "Focus: C++ & UE5 Framework",
+      "Mode: Active Study & Prototyping",
+      "Target: Modular Gameplay"
+    ]
+  },
+  "homeCards": [
+    {
+      "id": "hc-projects",
+      "title": "Projects",
+      "targetTab": "projects"
+    },
+    {
+      "id": "hc-socials",
+      "title": "Links & Contact",
+      "targetTab": "socials"
+    }
+  ],
+  "about": {
+    "eyebrow": "About Me",
+    "bigName": "Ankit",
+    "headline": "Junior UE5 Programmer & Technical QA Tester | Lucknow, UP",
+    "story": "I'm Ankit Yadav, a Junior Unreal Engine 5 Programmer and Game Tester (QA) based in Lucknow, Uttar Pradesh (open to relocation and remote roles).\n\nDriven by a lifelong passion for games, I focus on building, debugging, and shipping playable 3D PC titles in Unreal Engine 5 using Blueprints and foundational C++. With 2 released games (Hazard Havoc & RamAvtar) on itch.io, I approach every project from both sides—scripting clean gameplay systems and hunting down complex bugs so builds run smoothly and feel right.",
+    "journey": [
+      {
+        "id": "jr-1",
+        "label": "Background",
+        "value": "B.Com Grad & Ops Experience",
+        "detail": "Commerce graduate who worked as a Senior Assistant at Flipkart Minutes (inventory audits & system workflows) to fund my own dev setup and transition into game development."
+      },
+      {
+        "id": "jr-2",
+        "label": "DEVELOPMENT",
+        "value": "UE5 Gameplay & Systems",
+        "detail": "Engineered archery combat, multi-round AI wave spawners, inventory healing, dynamic HUDs, and complete game loops from scratch in Unreal Engine 5."
+      },
+      {
+        "id": "jr-3",
+        "label": "Why Hire Me",
+        "value": "Programmer + QA Mindset",
+        "detail": "I combine gameplay scripting with technical QA—fixing Root Motion, AI, and collision bugs while tuning builds to run smoothly even on integrated graphics (no GPU)."
+      }
+    ],
+    "stack": [
+      {
+        "id": "st-ue5",
+        "name": "Blueprints & C++ Basics",
+        "detail": "Gameplay Logic, Combat Mechanics, Wave Spawners & UE5 Framework"
+      },
+      {
+        "id": "st-cpp",
+        "name": "Unreal Engine 5 Systems",
+        "detail": "AI States, Inventory, Dynamic HUD, Enhanced Input & Physics"
+      },
+      {
+        "id": "st-bp",
+        "name": "Performance & Scalability",
+        "detail": "Integrated-GPU / 8GB RAM Tuning, Custom Graphics Presets & Profiling"
+      },
+      {
+        "id": "st-git",
+        "name": "QA Testing & Bug Fixing",
+        "detail": "Game Feel & Pacing Audits, Collision/Root Motion Fixes & Clear Repro Logs"
+      },
+      {
+        "id": "st-1796570349205",
+        "name": "Git & GitHub",
+        "detail": "Version Control, Repo Optimization & Technical Documentation"
+      },
+      {
+        "id": "st-1796570350332",
+        "name": "Build Packaging & Deployment",
+        "detail": "Windows Release Builds, Prerequisite Fixes & Build Size Optimization"
+      },
+      {
+        "id": "st-1796571535389",
+        "name": "Character & Animation Systems",
+        "detail": "Root Motion, AnimMontages, Layered Bone Blending & OTS Camera"
+      },
+      {
+        "id": "st-1796571536040",
+        "name": "AI-Assisted Workflows",
+        "detail": "Structured Prompting, Rapid Debugging, Architecture Planning & Solo Productivity"
+      }
+    ],
+    "stackEyebrow": "Development & QA Stack",
+    "stackTitle": "Hands-On Tools & Workflows"
+  },
+  "projectsHeader": {
+    "eyebrow": "Indie Game Portfolio",
+    "title": "Projects — Click any card to view full details, devlog, code & screenshots",
+    "badgeText": "2 Released",
+    "badgeStyle": {
+      "bg": "rgba(217, 119, 6, 0.14)",
+      "border": "rgba(217, 119, 6, 0.42)",
+      "text": "#b45309",
+      "darkText": "#fcd34d"
+    }
+  },
+  "projects": [
+    {
+      "id": "proj-hazard-havoc",
+      "status": "Published on itch.io",
+      "title": "Hazard Havoc: The Journey of Charly",
+      "engine": "Unreal Engine 5",
+      "language": "Blueprints",
+      "role": "Solo Developer",
+      "shortDescription": "A 3D obstacle-course adventure built in Unreal Engine 5 featuring physics hazards, full UI flow, and low-spec PC graphics optimization.",
+      "fullDescription": "Hazard Havoc: The Journey of Charly is my first complete 3D indie game built in Unreal Engine 5. Starting from a foundational obstacle prototype, I engineered the full playable level progression, hazard collision triggers, complete menu/pause/win states, and hardware-adaptive graphics presets so the game runs smoothly even on older laptops without a dedicated GPU.",
+      "highlights": [
+        "Engineered multi-stage obstacle mechanics (moving pillars, rotating blades/gates) with instant collision-reset logic",
+        "Built complete game loop UI including Intro Story, Main Menu, Pause/Resume, and Victory screens",
+        "Packaged and shipped as a standalone Windows PC build on itch.io"
+      ],
+      "coverImage": "",
+      "clipMedia": "",
+      "screenshots": [
+        {
+          "label": "SS 1",
+          "src": "",
+          "fit": {
+            "mode": "cover",
+            "zoom": 100,
+            "posX": 50,
+            "posY": 50
+          }
+        },
+        {
+          "label": "SS 2",
+          "src": "",
+          "fit": {
+            "mode": "cover",
+            "zoom": 100,
+            "posX": 50,
+            "posY": 50
+          }
+        },
+        {
+          "label": "SS 3",
+          "src": "",
+          "fit": {
+            "mode": "cover",
+            "zoom": 100,
+            "posX": 50,
+            "posY": 50
+          }
+        },
+        {
+          "label": "SS 4",
+          "src": "",
+          "fit": {
+            "mode": "cover",
+            "zoom": 100,
+            "posX": 50,
+            "posY": 50
+          }
+        }
+      ],
+      "tags": [
+        {
+          "label": "Unreal Engine 5",
+          "bg": "rgba(71, 85, 105, 0.14)",
+          "border": "rgba(71, 85, 105, 0.42)",
+          "text": "#334155",
+          "darkText": "#cbd5e1"
+        },
+        {
+          "label": "Blueprints",
+          "bg": "rgba(2, 132, 199, 0.14)",
+          "border": "rgba(2, 132, 199, 0.42)",
+          "text": "#0369a1",
+          "darkText": "#7dd3fc"
+        },
+        {
+          "label": "Solo Developer",
+          "bg": "rgba(79, 70, 229, 0.14)",
+          "border": "rgba(79, 70, 229, 0.42)",
+          "text": "#4338ca",
+          "darkText": "#a5b4fc"
+        }
+      ],
+      "downloadUrl": "https://unfiltered-charly.itch.io/hazard-havoc-the-journey-of-charly",
+      "downloadLabel": "Download on itch.io",
+      "devlogLabel": "Watch Devlog",
+      "devlogUrl": "https://www.youtube.com/watch?v=0PuQ0mj6n_k",
+      "repoUrl": "",
+      "actionsAlign": "right",
+      "includeClipSlide": false,
+      "autoSlide": true,
+      "autoSlideMs": 2500,
+      "coverFit": {
+        "mode": "cover",
+        "zoom": 100,
+        "posX": 50,
+        "posY": 50
+      },
+      "qaMetrics": [
+        "Tested: Integrated GPU / Low-Spec PC",
+        "Framerate: Playable Presets",
+        "Build: Win64 Packaged on itch.io"
+      ]
+    },
+    {
+      "id": "proj-ramavtar",
+      "status": "Published on itch.io",
+      "title": "RamAvtar",
+      "engine": "Unreal Engine 5",
+      "language": "C++ / Blueprints",
+      "role": "Solo Developer",
+      "shortDescription": "A 3D mythological archery action game in UE 5.8 featuring 4-wave AI combat, dodge mechanics, and 60 FPS optimization on 8 GB RAM.",
+      "fullDescription": "RamAvtar: Triumph Over Evil is a 3D archery action game built in 11 days in Unreal Engine 5.8 on an 8 GB RAM laptop. Players battle through 4 escalating waves of Asuras in a Dussehra arena, collect loot drops and the sacred Agni Baan, and defeat Ravan—backed by extensive QA debugging and hardware scalability tuning.",
+      "highlights": [
+        "Scripted archery combat, arrow trails, directional dodge (Shift+A/D), loot drops, and 4-wave AI enemy spawners",
+        "QA Bug Fixes: Resolved AI death-loop, Root Motion dodge teleportation, spine_01 bone blending, and audio sync bugs",
+        "Optimized memory and rendering to hold 60 FPS on 8 GB RAM and integrated-GPU systems (clean ExitCode=0 build)",
+        "Diagnosed and documented Visual C++ Redistributable launch dependencies for cross-PC compatibility"
+      ],
+      "coverImage": "",
+      "clipMedia": "",
+      "screenshots": [
+        {
+          "label": "SS 1",
+          "src": "",
+          "fit": {
+            "mode": "cover",
+            "zoom": 100,
+            "posX": 50,
+            "posY": 50
+          }
+        },
+        {
+          "label": "SS 2",
+          "src": "",
+          "fit": {
+            "mode": "cover",
+            "zoom": 100,
+            "posX": 50,
+            "posY": 50
+          }
+        },
+        {
+          "label": "SS 3",
+          "src": "",
+          "fit": {
+            "mode": "cover",
+            "zoom": 100,
+            "posX": 50,
+            "posY": 50
+          }
+        }
+      ],
+      "tags": [
+        {
+          "label": "UE 5.8",
+          "bg": "rgba(71, 85, 105, 0.14)",
+          "border": "rgba(71, 85, 105, 0.42)",
+          "text": "#334155",
+          "darkText": "#cbd5e1"
+        },
+        {
+          "label": "Blueprints",
+          "bg": "rgba(2, 132, 199, 0.14)",
+          "border": "rgba(2, 132, 199, 0.42)",
+          "text": "#0369a1",
+          "darkText": "#7dd3fc"
+        },
+        {
+          "label": "Combat & AI",
+          "bg": "rgba(79, 70, 229, 0.14)",
+          "border": "rgba(79, 70, 229, 0.42)",
+          "text": "#4338ca",
+          "darkText": "#a5b4fc"
+        },
+        {
+          "label": "Technical QA",
+          "bg": "rgba(5, 150, 105, 0.14)",
+          "border": "rgba(5, 150, 105, 0.42)",
+          "text": "#047857",
+          "darkText": "#6ee7b7"
+        }
+      ],
+      "downloadUrl": "https://unfiltered-charly.itch.io/ramavtar",
+      "downloadLabel": "Download on itch.io",
+      "devlogLabel": "Watch Devlog",
+      "devlogUrl": "https://www.youtube.com/watch?v=bV3EgkjFINc&t=17s",
+      "repoUrl": "https://github.com/Charlybhai/RamAvtar",
+      "actionsAlign": "right",
+      "includeClipSlide": false,
+      "autoSlide": true,
+      "autoSlideMs": 2500,
+      "coverFit": {
+        "mode": "cover",
+        "zoom": 100,
+        "posX": 50,
+        "posY": 50
+      },
+      "qaMetrics": [
+        "Tested: 8GB RAM / iGPU Laptop",
+        "Performance: 60 FPS Target",
+        "Build: Win64 ExitCode=0 Clean"
+      ]
+    }
+  ],
+  "socials": {
+    "note": "Available for Junior Unreal Engine 5 Programmer (Blueprints/C++) and Game Tester (QA) roles — open to relocation & remote.",
+    "links": [
+      {
+        "id": "soc-youtube",
+        "platform": "youtube",
+        "name": "YouTube",
+        "handle": "@UnfilteredCharly",
+        "description": "Game devlogs, progress breakdowns & UE5 gameplay showcases.",
+        "url": "https://www.youtube.com/@UnfilteredCharly",
+        "brandColor": "#FF0000",
+        "pills": [
+          "Devlogs & Showcases"
+        ],
+        "hidden": false
+      },
+      {
+        "id": "soc-github",
+        "platform": "github",
+        "name": "GitHub",
+        "handle": "Charlybhai",
+        "description": "Repositories, C++ code & builds",
+        "url": "https://github.com/Charlybhai",
+        "brandColor": "#24292F",
+        "pills": [
+          "Code & Repos"
+        ],
+        "hidden": false
+      },
+      {
+        "id": "soc-itch",
+        "platform": "itchio",
+        "name": "itch.io",
+        "handle": "Unfiltered Charly",
+        "description": "Explore & play all my released games",
+        "url": "https://unfiltered-charly.itch.io/",
+        "brandColor": "#FA5C5C",
+        "pills": [
+          "Playable PC Builds"
+        ],
+        "hidden": false
+      },
+      {
+        "id": "soc-discord",
+        "platform": "discord",
+        "name": "Discord",
+        "handle": "Community & Dev Chat",
+        "description": "Connect directly on Discord",
+        "url": "https://discord.gg/SaWqPncPTN",
+        "brandColor": "#5865F2",
+        "pills": [
+          "Community & Dev Chat"
+        ],
+        "hidden": false
+      },
+      {
+        "id": "soc-x",
+        "platform": "x",
+        "name": "X (Twitter)",
+        "handle": "@Charlybhai",
+        "description": "Dev updates & quick posts",
+        "url": "https://x.com/Charlybhai",
+        "brandColor": "#14171A",
+        "pills": [
+          "Quick Dev Posts"
+        ],
+        "hidden": false
+      },
+      {
+        "id": "soc-instagram",
+        "platform": "instagram",
+        "name": "Instagram",
+        "handle": "@ankityaduvanshi9120",
+        "description": "Unreal Engine 5 progress, C++ learning & indie game development updates.",
+        "url": "https://www.instagram.com/ankityaduvanshi9120/",
+        "brandColor": "#E1306C",
+        "pills": [
+          "Game Dev Updates"
+        ],
+        "hidden": false
+      },
+      {
+        "id": "soc-threads",
+        "platform": "threads",
+        "name": "Threads",
+        "handle": "@ankityaduvanshi9120",
+        "description": "Short-form thoughts and community threads.",
+        "url": "https://www.threads.net/",
+        "brandColor": "#101010",
+        "pills": [
+          "Personal"
+        ],
+        "hidden": true
+      }
+    ]
+  }
+}
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

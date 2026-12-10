@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="refresh" content="2; url=./index.html" />
+  <title>Redirecting — Ankit Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("ankit_portfolio_theme");
+        const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light"));
+      } catch {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+      setTimeout(() => {
+        window.location.replace("./index.html");
+      }, 1500);
+    })();
+  </script>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-primary"></div>
+    <div class="ambient-orb orb-secondary"></div>
+    <div class="ambient-grid"></div>
+  </div>
+  <main class="portfolio-shell" style="min-height: 100dvh; justify-content: center; align-items: center;">
+    <article class="bento-card" style="max-width: 480px; text-align: center; align-items: center; padding: 32px;">
+      <span class="card-eyebrow">Redirecting</span>
+      <h1 class="card-title">Page Not Found — Returning Home</h1>
+      <p class="card-desc">Taking you back to Ankit's portfolio automatically...</p>
+      <a class="cta-btn is-solid" href="./index.html">Go to Portfolio →</a>
+    </article>
+  </main>
+</body>
+</html>

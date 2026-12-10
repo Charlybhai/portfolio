@@ -1,0 +1,8 @@
+# Private visual editor - never deploy to GitHub Pages
+editor.html
+studio-editor.js
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.tmp
