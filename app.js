@@ -335,18 +335,26 @@
     return Math.max(0, Math.min(100, Math.round(n)));
   }
 
+  function extractGoogleDriveId(url) {
+    if (typeof url !== "string") return "";
+    const m =
+      url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i) ||
+      url.match(/drive\.google\.com\/(?:open|uc)\?[^#]*id=([a-zA-Z0-9_-]+)/i);
+    return m && m[1] ? m[1] : "";
+  }
+
   function normalizeResumeUrls(rawUrl, explicitPdfUrl) {
     const clean = safeDocPath(rawUrl || "");
-    const customDl = safeDocPath(explicitPdfUrl || "");
+    const customDlRaw = safeDocPath(explicitPdfUrl || "");
+    const customDriveId = extractGoogleDriveId(customDlRaw);
+    const customDl = customDriveId ? `https://drive.google.com/uc?export=download&id=${customDriveId}` : customDlRaw;
+
     if (!clean || clean === "#") {
       return { previewUrl: "", downloadUrl: customDl !== "#" ? customDl : "", externalUrl: "" };
     }
-    const driveMatch =
-      clean.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i) ||
-      clean.match(/drive\.google\.com\/(?:open|uc)\?[^#]*id=([a-zA-Z0-9_-]+)/i);
+    const id = extractGoogleDriveId(clean);
 
-    if (driveMatch && driveMatch[1]) {
-      const id = driveMatch[1];
+    if (id) {
       return {
         previewUrl: `https://drive.google.com/file/d/${id}/preview`,
         downloadUrl: customDl !== "#" && customDl ? customDl : `https://drive.google.com/uc?export=download&id=${id}`,
@@ -1252,9 +1260,7 @@
       if (urls.downloadUrl) {
         const dl = el("a", "cta-btn is-solid", "Download PDF ↓");
         dl.href = urls.downloadUrl;
-        dl.target = "_blank";
-        dl.rel = "noopener noreferrer";
-        dl.setAttribute("download", "");
+        dl.setAttribute("download", "Ankit_Yadav_Resume.pdf");
         btns.appendChild(dl);
       }
       if (urls.externalUrl) {
