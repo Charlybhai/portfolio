@@ -217,11 +217,7 @@ button {
   flex-shrink: 0;
 }
 
-.tab-nav::-webkit-scrollbar {
-  display: none;
-}
-
-.tab-nav {
+.nav-pill-group {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -232,6 +228,24 @@ button {
   border-radius: 999px;
   box-shadow: var(--shadow-card);
   max-width: 100%;
+}
+
+.tab-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+}
+
+.nav-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
 }
 
 .tab-btn {
@@ -1965,38 +1979,61 @@ button {
   }
 
   .top-nav-row {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     gap: 8px;
   }
 
   .live-date-pill {
-    align-self: center;
+    order: 1;
     padding: 6px 12px;
     font-size: 0.72rem;
   }
 
-  .tab-nav {
-    width: 100%;
+  .nav-pill-group {
+    display: contents;
+  }
+
+  .nav-tools {
+    order: 2;
+    padding: 3px 4px;
+    gap: 4px;
+    background: var(--bg-surface-soft);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border-subtle);
     border-radius: 999px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .tab-nav {
+    order: 3;
+    width: 100%;
+    flex-basis: 100%;
+    border-radius: 999px;
+    background: var(--bg-surface-soft);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
     flex-wrap: nowrap;
     overflow-x: auto;
-    justify-content: flex-start;
-    padding: 4px 6px;
-    gap: 4px;
+    justify-content: space-between;
+    padding: 4px 5px;
+    gap: 3px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
 
   .tab-btn {
-    padding: 6px 10px;
-    font-size: 0.74rem;
+    padding: 6px 9px;
+    font-size: 0.73rem;
     flex-shrink: 0;
   }
 
   .nav-icon-btn {
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
     flex-shrink: 0;
   }
 

@@ -539,6 +539,7 @@
     datePill.appendChild(el("span", "", formatLiveDate()));
     row.appendChild(datePill);
 
+    const navWrap = el("div", "nav-pill-group");
     const nav = el("nav", "tab-nav");
     nav.setAttribute("aria-label", "Portfolio Navigation");
     nav.setAttribute("role", "tablist");
@@ -563,6 +564,9 @@
       nav.appendChild(btn);
     });
 
+    const tools = el("div", "nav-tools");
+    tools.setAttribute("aria-label", "Quick Controls");
+
     const shareBtn = el("button", "nav-icon-btn share-link-btn");
     shareBtn.type = "button";
     shareBtn.innerHTML = SHARE_ICON;
@@ -582,7 +586,7 @@
         shareBtn.classList.remove("is-copied");
       }, 1500);
     });
-    nav.appendChild(shareBtn);
+    tools.appendChild(shareBtn);
 
     const soundOn = soundEngine.isEnabled();
     const soundBtn = el("button", `nav-icon-btn sound-toggle-btn${soundOn ? "" : " is-muted"}`);
@@ -591,7 +595,7 @@
     soundBtn.setAttribute("aria-label", soundOn ? "Mute UI Sounds" : "Enable UI Sounds");
     soundBtn.title = soundOn ? "UI Sound: On (Click to Mute)" : "UI Sound: Muted (Click to Enable)";
     soundBtn.addEventListener("click", onToggleSound);
-    nav.appendChild(soundBtn);
+    tools.appendChild(soundBtn);
 
     const isLight = getTheme() === "light";
     const themeBtn = el("button", "nav-icon-btn theme-toggle-btn");
@@ -600,7 +604,7 @@
     themeBtn.setAttribute("aria-label", isLight ? "Switch to Dark Theme" : "Switch to Light Theme");
     themeBtn.title = isLight ? "Switch to Dark Theme" : "Switch to Light Theme";
     themeBtn.addEventListener("click", onToggleTheme);
-    nav.appendChild(themeBtn);
+    tools.appendChild(themeBtn);
 
     if (hooks?.onOpenEditor) {
       const edBtn = el("button", "nav-icon-btn", "✎");
@@ -608,10 +612,12 @@
       edBtn.title = "Open Studio Editor (Ctrl+Shift+E)";
       edBtn.setAttribute("aria-label", "Open Studio Editor");
       edBtn.addEventListener("click", hooks.onOpenEditor);
-      nav.appendChild(edBtn);
+      tools.appendChild(edBtn);
     }
 
-    row.appendChild(nav);
+    navWrap.appendChild(nav);
+    navWrap.appendChild(tools);
+    row.appendChild(navWrap);
     return row;
   }
 
@@ -632,12 +638,12 @@
     photoCard.appendChild(photoWrap);
     photoCard.addEventListener("click", () => {
       if (hooks?.onSelectSection) {
-        hooks.onSelectSection("home");
+        hooks.onSelectSection("home", { subTab: "photo" });
       } else {
         onSelectTab("about");
       }
     });
-    if (hooks?.selectedSection === "home") photoCard.classList.add("is-editor-selected");
+    if (hooks?.selectedSection === "home" || hooks?.selectedSection === "photo") photoCard.classList.add("is-editor-selected");
 
     const introCard = el("article", "bento-card is-clickable home-intro-card");
     const nameGroup = el("div", "home-name-group");
@@ -882,7 +888,7 @@
       stackGrid.appendChild(box);
     });
     stackCard.append(stackTop, stackGrid);
-    bindEditTrigger(stackCard, "about", null, hooks);
+    bindEditTrigger(stackCard, "aboutStack", null, hooks);
 
     panel.append(storyCard, stackCard);
     return panel;
@@ -1204,7 +1210,7 @@
 
     actions.append(copyBtn, gmailBtn);
     contactStrip.append(left, actions);
-    bindEditTrigger(contactStrip, "socials", null, hooks);
+    bindEditTrigger(contactStrip, "socials", { subTab: "contact" }, hooks);
     panel.appendChild(contactStrip);
 
     return panel;
