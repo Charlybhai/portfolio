@@ -1023,8 +1023,16 @@
     }
 
     const grid = el("div", "projects-grid");
-    (data.projects || []).forEach((proj, idx) => {
-      const card = el("article", "bento-card is-clickable project-card");
+    const allProjects = Array.isArray(data.projects) ? data.projects : [];
+    let dragGridSrcIdx = -1;
+
+    allProjects.forEach((proj, idx) => {
+      if (proj.hidden && !hooks?.showHiddenProjects) return;
+
+      const card = el(
+        "article",
+        `bento-card is-clickable project-card${proj.featured ? " is-featured" : ""}${proj.hidden ? " is-editor-hidden" : ""}`
+      );
       card.tabIndex = 0;
       card.setAttribute("role", "button");
       card.setAttribute("aria-label", `Inspect ${proj.title}`);
@@ -1050,6 +1058,69 @@
         placeholder.appendChild(el("span", "", proj.status || "Unreal Engine 5"));
         placeholder.appendChild(el("strong", "", proj.title));
         cover.appendChild(placeholder);
+      }
+
+      if (proj.hidden && hooks?.showHiddenProjects) {
+        cover.appendChild(el("span", "project-hidden-badge", "Hidden Live"));
+      } else if (proj.featured) {
+        cover.appendChild(el("span", "project-featured-badge", "★ Featured"));
+      }
+
+      if (hooks?.onMoveProject) {
+        const ordBar = el("div", "editor-card-order-bar");
+        const grip = el("span", "editor-order-tag", `⋮⋮ #${idx + 1}`);
+        grip.title = "Drag card onto another card to reorder";
+
+        const leftBtn = el("button", "editor-order-btn", "←");
+        leftBtn.type = "button";
+        leftBtn.title = "Move Earlier";
+        leftBtn.disabled = idx === 0;
+        leftBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          hooks.onMoveProject(idx, idx - 1);
+        });
+
+        const rightBtn = el("button", "editor-order-btn", "→");
+        rightBtn.type = "button";
+        rightBtn.title = "Move Later";
+        rightBtn.disabled = idx === allProjects.length - 1;
+        rightBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          hooks.onMoveProject(idx, idx + 1);
+        });
+
+        ordBar.append(grip, leftBtn, rightBtn);
+        cover.appendChild(ordBar);
+
+        card.draggable = true;
+        card.addEventListener("dragstart", (e) => {
+          dragGridSrcIdx = idx;
+          card.classList.add("is-dragging-card");
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = "move";
+            e.dataTransfer.setData("text/plain", String(idx));
+          }
+        });
+        card.addEventListener("dragend", () => {
+          dragGridSrcIdx = -1;
+          card.classList.remove("is-dragging-card");
+          grid.querySelectorAll(".project-card").forEach((n) => n.classList.remove("is-drag-over"));
+        });
+        card.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          if (dragGridSrcIdx >= 0 && dragGridSrcIdx !== idx) {
+            card.classList.add("is-drag-over");
+          }
+        });
+        card.addEventListener("dragleave", () => card.classList.remove("is-drag-over"));
+        card.addEventListener("drop", (e) => {
+          e.preventDefault();
+          card.classList.remove("is-drag-over");
+          const from = dragGridSrcIdx >= 0 ? dragGridSrcIdx : Number(e.dataTransfer?.getData("text/plain") ?? -1);
+          if (from >= 0 && from !== idx) {
+            hooks.onMoveProject(from, idx);
+          }
+        });
       }
 
       const body = el("div", "project-card-body");
